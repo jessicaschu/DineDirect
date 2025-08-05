@@ -11,12 +11,12 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend Architecture
-- **Framework**: React with TypeScript using Vite as the build tool
-- **UI Components**: shadcn/ui component library built on Radix UI primitives
+- **Framework**: Angular with TypeScript using Angular CLI as the build tool
+- **UI Components**: Angular Material component library with custom components
 - **Styling**: Tailwind CSS with custom CSS variables for theming
-- **State Management**: TanStack Query (React Query) for server state management
-- **Routing**: Wouter for lightweight client-side routing
-- **Form Handling**: React Hook Form with Zod validation
+- **State Management**: Angular Services with RxJS for reactive state management
+- **Routing**: Angular Router for client-side routing
+- **Form Handling**: Angular Reactive Forms with custom validation
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js framework
@@ -42,14 +42,14 @@ Preferred communication style: Simple, everyday language.
 - **Message Types**: Support for text, preferences forms, restaurant cards, and rating interfaces
 - **Conversation Flow**: Stateful conversations that maintain context across interactions
 - **Interactive Components**: Embedded forms and UI components within chat messages
-- **Real-time Updates**: React Query for optimistic updates and cache management
+- **Real-time Updates**: Angular HTTP Client with RxJS observables for reactive data flow
 
 ### External Dependencies
 
 - **Database**: Neon Database (serverless PostgreSQL)
-- **UI Framework**: Radix UI primitives for accessible components
+- **UI Framework**: Angular Material for accessible components
 - **Styling**: Tailwind CSS for utility-first styling
-- **Icons**: Font Awesome and Lucide React icons
-- **Development**: Replit-specific plugins for development environment integration
+- **Icons**: Font Awesome and Angular Material icons
+- **Development**: Angular CLI and Replit-specific configuration for development environment integration
 - **Build Tools**: Vite for frontend bundling, esbuild for backend bundling
 - **Validation**: Zod for runtime type validation and schema definitions
