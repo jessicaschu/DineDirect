@@ -191,9 +191,9 @@ export class MemStorage implements IStorage {
       
       if (filters.dietaryRestrictions && filters.dietaryRestrictions.length > 0) {
         const hasAllDietaryOptions = filters.dietaryRestrictions.every(restriction =>
-          restaurant.dietaryOptions.some(option => 
+          restaurant.dietaryOptions?.some(option => 
             option.toLowerCase().includes(restriction.toLowerCase())
-          )
+          ) || false
         );
         if (!hasAllDietaryOptions) {
           return false;
@@ -227,6 +227,8 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const message: Message = {
       ...insertMessage,
+      data: insertMessage.data || null,
+      messageType: insertMessage.messageType || null,
       id,
       createdAt: new Date(),
     };
@@ -244,6 +246,9 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const rating: Rating = {
       ...insertRating,
+      feedback: insertRating.feedback || null,
+      wouldReturn: insertRating.wouldReturn || null,
+      preferenceUpdates: insertRating.preferenceUpdates || null,
       id,
       createdAt: new Date(),
     };
@@ -272,6 +277,11 @@ export class MemStorage implements IStorage {
     
     const preferences: UserPreferences = {
       ...insertPreferences,
+      location: insertPreferences.location || null,
+      priceRange: insertPreferences.priceRange || null,
+      dietaryRestrictions: insertPreferences.dietaryRestrictions || null,
+      cuisinePreferences: insertPreferences.cuisinePreferences || null,
+      ambiancePreferences: insertPreferences.ambiancePreferences || null,
       id,
       updatedAt: new Date(),
     };

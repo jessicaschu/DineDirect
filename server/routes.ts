@@ -70,15 +70,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get restaurant recommendations based on user input
   app.post("/api/recommendations", async (req, res) => {
     try {
-      const { userMessage, userId } = req.body;
+      const { query, userMessage, userId } = req.body;
+      const message = query || userMessage;
       
       // Simple keyword extraction for demonstration
       const preferences = {
-        cuisine: extractCuisine(userMessage),
-        location: extractLocation(userMessage),
-        priceRange: extractPriceRange(userMessage),
-        ambiance: extractAmbiance(userMessage),
-        dietaryRestrictions: extractDietaryRestrictions(userMessage),
+        cuisine: extractCuisine(message),
+        location: extractLocation(message),
+        priceRange: extractPriceRange(message),
+        ambiance: extractAmbiance(message),
+        dietaryRestrictions: extractDietaryRestrictions(message),
       };
 
       // Filter out undefined values
@@ -95,7 +96,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json({ restaurants: topRestaurants, filters });
     } catch (error) {
-      res.status(500).json({ message: "Failed to get recommendations" });
+      console.error('Recommendations error:', error);
+      console.error('Error stack:', error instanceof Error ? error.stack : String(error));
+      res.status(500).json({ message: "Failed to get recommendations", error: String(error) });
     }
   });
 
